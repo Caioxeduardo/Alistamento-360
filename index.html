@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alistamento 360° | Triagem Inteligente do Cidadão</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <header class="hero">
+        <div class="container">
+            <span class="pill">UTILIDADE PÚBLICA • SERVIÇO MILITAR</span>
+            <h1>Alistamento 360°</h1>
+            <p>Descubra em 30 segundos seu cenário real na Seleção Geral, gere sua lista personalizada de documentos e evite multas ou bloqueio de CPF.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- PASSO 1: DIAGNÓSTICO PERSONALIZADO -->
+        <section class="card-principal">
+            <h2>1. Gere seu Diagnóstico de Triagem</h2>
+            <p class="sub">Responda aos dados abaixo para montar seu plano individual:</p>
+
+            <form id="form-triagem" class="grid-form">
+                <div class="campo">
+                    <label for="ano-nasc">Ano de Nascimento:</label>
+                    <input type="number" id="ano-nasc" placeholder="Ex: 2008" min="1980" max="2015" required>
+                </div>
+
+                <div class="campo">
+                    <label for="vontade">Você deseja servir?</label>
+                    <select id="vontade" required>
+                        <option value="sim">Sim, quero seguir ou servir o ano obrigatório</option>
+                        <option value="nao">Não, prefiro ser dispensado</option>
+                        <option value="oficial">Quero tentar Oficial Temporário (CPOR/NPOR)</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="situacao">Situação Atual:</label>
+                    <select id="situacao" required>
+                        <option value="estuda-medio">Cursando Ensino Médio</option>
+                        <option value="faculdade">Cursando Ensino Superior (Faculdade)</option>
+                        <option value="trabalha-arrimo">Trabalho e sustento minha família (Arrimo)</option>
+                        <option value="nenhum">Apenas estudando/procurando emprego</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="saude">Possui condição médica diagnosticada?</label>
+                    <select id="saude" required>
+                        <option value="nao">Não, saúde 100% normal</option>
+                        <option value="sim">Sim (visão grave, coluna, asma, cirurgia, etc.)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-gerar">Gerar Meu Plano Personalizado</button>
+            </form>
+        </section>
+
+        <!-- RESULTADO DINÂMICO (OCULTO ATÉ GERAR) -->
+        <section id="resultado-box" class="resultado-container hidden">
+            <div class="alerta-prazo" id="alerta-prazo"></div>
+
+            <div class="grid-resultados">
+                <div class="box-info">
+                    <h3>🎯 Seu Cenário Provável</h3>
+                    <p id="texto-cenario"></p>
+                </div>
+
+                <div class="box-info">
+                    <h3>🗣️ Como agir na Entrevista</h3>
+                    <p id="texto-entrevista"></p>
+                </div>
+            </div>
+
+            <div class="box-docs">
+                <h3>📂 Sua Pasta de Documentos Sob Medida</h3>
+                <ul id="lista-docs-personalizada"></ul>
+                <div class="acoes-plano">
+                    <button type="button" onclick="window.print()" class="btn-secundario">🖨️ Salvar / Imprimir PDF</button>
+                    <button type="button" id="btn-whatsapp" class="btn-whatsapp">📲 Enviar Plano no WhatsApp</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASSO 2: SIMULADOR DE TAF -->
+        <section class="card-principal espaco-topo">
+            <h2>2. Simulador Rápido de TAF (Teste Físico)</h2>
+            <p class="sub">Quer servir? Teste se o seu condicionamento físico atual bate as metas da seleção:</p>
+
+            <div class="grid-form">
+                <div class="campo">
+                    <label for="flexoes">Flexões de braço (seguidas):</label>
+                    <input type="number" id="flexoes" placeholder="Ex: 20" min="0">
+                </div>
+                <div class="campo">
+                    <label for="abdominais">Abdominais supra (em 1 min):</label>
+                    <input type="number" id="abdominais" placeholder="Ex: 30" min="0">
+                </div>
+                <div class="campo">
+                    <label for="corrida">Corrida de 12 minutos (em metros):</label>
+                    <input type="number" id="corrida" placeholder="Ex: 2400" min="0" step="50">
+                </div>
+                <button type="button" id="btn-taf" class="btn-gerar">Avaliar Meu Desempenho Físico</button>
+            </div>
+
+            <div id="resultado-taf" class="alerta-prazo hidden espaco-alerta"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Ferramenta independente de orientação cidadã. O alistamento oficial deve ser feito exclusivamente no portal <a href="https://eb.mil.br" target="_blank">alistamento.eb.mil.br</a>.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
